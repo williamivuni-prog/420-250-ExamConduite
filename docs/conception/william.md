@@ -8,6 +8,9 @@ BF dont je suis responsable : BF-01 (boost), BF-05 (caméra de boost), BF-09 (é
 |---|---|---|---|---|---|
 | Énergie disponible du boost | Non | BF-01 · `CarBoost` initialise la réserve à sa capacité maximale. | BF-01 · `CarBoost` vérifie l’énergie restante avant d’appliquer le boost. BF-17 · `BoostUI` affiche la valeur disponible. | BF-01 · `CarBoost` consomme l’énergie pendant le boost et la régénère au relâchement. | — La réserve reste définie même quand elle vaut zéro. Elle est réinitialisée à la prochaine instanciation du véhicule. |
 | État actif ou inactif du boost | Non | BF-01 · `CarBoost` calcule le premier état à partir des conditions d’activation. | BF-05 · `PlayerCamera` reçoit l’état via `SetBoosting(bool)`. BF-09 et BF-13 · `CarBoost` consulte le même état pour les particules et le son dans l’implémentation actuelle. | BF-01 · `CarBoost` recalcule l’état quand les conditions changent, par exemple quand la touche est relâchée ou que la réserve est épuisée. | — L’arrêt du boost remet l’état à inactif. Il n’y a pas d’opération de suppression. |
+| Meilleur temps de la piste (proposé) | Oui | BF proposé · `DepotMeilleurTemps` (classe proposée) enregistre le premier temps valide. | BF proposé · `DepotMeilleurTemps` lit le record sauvegardé pour comparer le temps final. | BF proposé · `DepotMeilleurTemps` remplace le record si le nouveau temps est inférieur. | — Aucune réinitialisation du record n’est prévue dans la proposition. |
+
+Le meilleur temps est proposé comme donnée persistante pour couvrir la partie équipe du laboratoire en solo. Le BF-20 prévoit l’indication d’un record, sans préciser sa conservation entre les sessions.
 
 ## 2. Mes classes et leur couche
 
@@ -17,6 +20,7 @@ BF dont je suis responsable : BF-01 (boost), BF-05 (caméra de boost), BF-09 (é
 | `CarBoost` | Logique | Pilote l’activation du boost, la consommation d’énergie et la force appliquée au véhicule. |
 | `BoostUI` | Présentation | Affiche l’énergie de boost disponible dans le HUD. |
 | `PlayerCamera` | Présentation | Configure le suivi du véhicule et anime la caméra pendant le boost. |
+| `DepotMeilleurTemps` (classe proposée) | Données | Lit et enregistre le meilleur temps entre les sessions. |
 
 ## 3. Constats SOLID
 
