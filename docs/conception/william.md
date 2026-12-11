@@ -26,7 +26,7 @@ BF dont je suis responsable : BF-01 (boost), BF-05 (caméra de boost), BF-09 (é
 - Pourquoi c’est violé : modifier le cadrage du véhicule et modifier la transition du champ de vision sont deux raisons indépendantes de modifier la même classe.
 - Proposition : déplacer `SetBoosting(bool)` et `boostAnimator` vers `EffetCameraBoost` (classe proposée, Présentation). Ce composant reçoit l’état produit par `CarBoost`. `PlayerCamera` garde `ChangeCamPrefs(...)` et le suivi.
 - BF touchés : BF-05, déclenché par BF-01.
-- Issue : à renseigner après sa création sur GitHub.
+- Issue : #59.
 
 ### C2 — PlayerCamera · OCP · Respecté pour les réglages de suivi
 
